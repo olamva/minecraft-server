@@ -171,6 +171,10 @@ write_files:
           reverse_proxy 127.0.0.1:8100
         }
       }
+
+      vennegjett.ola-vassbotn.no {
+        reverse_proxy 127.0.0.1:3100
+      }
   - path: /opt/minecraft/config/bluemap/core.conf
     content: |
       accept-download: true

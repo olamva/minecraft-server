@@ -4,7 +4,7 @@ This repository holds the setup for a Minecraft 26.3 server with Fabric.
 
 ## Current state
 
-- The server runs on the Always Free A1 VM `minecraft` (VM.Standard.A1.Flex, 4 OCPU / 24 GB, Ubuntu 26.04) in `/opt/minecraft`, systemd unit `minecraft`.
+- The server runs on the Always Free A1 VM `minecraft` (VM.Standard.A1.Flex, 3 OCPU / 18 GB, Ubuntu 26.04) in `/opt/minecraft`, systemd unit `minecraft`.
 - The server runs Fabric with Fabric API, Essential Commands (`/tpa` and `/nickname` only), LuckPerms, Lithium and BlueMap.
 - Essential Commands uses the permissions API. Without a grant, each Essential Commands node needs op level 2. LuckPerms reads `config/luckperms/luckperms.conf`, but it keeps its data in `mods/luckperms`. The LuckPerms group `default` in `mods/luckperms/yaml-storage/groups/default.yml` grants the tpa nodes and `essentialcommands.nickname.self`.
 - Essential Commands shows the nickname above the head of the player. A nickname can be the same as a Mojang username or the nickname of another player. The nametag is plain text with 16 characters at most. Other players see a new nickname after the player reconnects.
@@ -12,6 +12,7 @@ This repository holds the setup for a Minecraft 26.3 server with Fabric.
 - `server.properties` sets `view-distance=32`. Each player can choose a render distance up to 32 chunks. `simulation-distance=20` sets the distance in which the server ticks mobs, crops and redstone. It is the same for all players.
 - The server sends the resource pack `https://mc.ola-vassbotn.no/resource-pack.zip` to each player. The pack is required: the server disconnects a player who declines it. The pack replaces the Cat music disc with "toad sings chandelier". The data pack `world/datapacks/cat-disc` sets the disc name to "Toad - Chandelier" and the song length to 212.9 seconds. Without the length, the jukebox stops the song after 185 seconds. The pack also replaces the 13 music disc with "Never Gonna Give You Up". The data pack `world/datapacks/13-disc` sets the disc name to "???" and the song length to 211 seconds. The name hides the song until a player hears it.
 - The BlueMap mod replaces the BlueMap CLI and the `bluemap` unit. It renders in the server process.
+- The VM also runs the party game from the `who-do-you-know` repository at `https://vennegjett.ola-vassbotn.no`. Caddy sends it to `127.0.0.1:3100`. The units `who-do-you-know` and `who-do-you-know-deploy.timer` belong to that repository. Its README describes the setup. A deploy builds the app with `nice`.
 - `https://mc.ola-vassbotn.no` shows a BlueMap map of the chunks that players visited, with live player positions. The map shows the Essential Commands nickname from `mc-nicknames` in place of the player name. Near the camera, a player shows as a 3D model with the skin from `mc-skins`.
 - The timer `mc-backup` makes a snapshot of the world every 30 minutes when a player was online since the last snapshot. It keeps the last 48 snapshots in `/var/backups/minecraft`. `latest` points to the newest snapshot. Unchanged files are hard links.
 
