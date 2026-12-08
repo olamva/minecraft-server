@@ -16,7 +16,11 @@
       "Bash(gh run view:*)",
       "Bash(gh run list:*)",
       "Bash(pnpm test:*)",
-      "Bash(pnpm worktree:cleanup:*)"
+      "Bash(pnpm worktree:cleanup:*)",
+      "mcp__t3-code__pull_request_create",
+      "mcp__t3-code__pull_request_merge",
+      "mcp__t3-code__pull_request_respond",
+      "mcp__t3-code__watch_pull_request"
     ],
     "deny": [
       "Bash(git push --force:*)",
