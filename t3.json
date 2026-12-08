@@ -3,7 +3,7 @@
   "scripts": [
     {
       "name": "Setup Worktree",
-      "command": "git fetch origin main && git merge --ff-only origin/main",
+      "command": "git fetch origin main && git merge --ff-only origin/main && ln -sfn \"$(git rev-parse --path-format=absolute --git-common-dir)/../.notes\" .notes",
       "icon": "configure",
       "runOnWorktreeCreate": true,
       "async": false
