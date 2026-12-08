@@ -19,7 +19,7 @@ if [ -z "${INSTANCE:-}" ]; then
     i=$((i + 1))
     for size in "4 24" "2 12" "1 6"; do
       set -- $size
-      out=$(oci compute instance launch --compartment-id "$T" --availability-domain "UTTG:EU-STOCKHOLM-1-AD-1" --display-name minecraft --shape VM.Standard.A1.Flex --shape-config "{\"ocpus\":$1,\"memoryInGBs\":$2}" --image-id ocid1.image.oc1.eu-stockholm-1.aaaaaaaazp54xqtal5jhxsjrzem2nxjcqf7rih3tmhubvc4w76eivc63zdla --boot-volume-size-in-gbs 50 --subnet-id "$SUB" --assign-public-ip false --ssh-authorized-keys-file ~/.ssh/id_ed25519.pub --user-data-file "$D/cloud-init.yaml" --query 'data.id' --raw-output 2> "$D/.notes/launch.err")
+      out=$(oci compute instance launch --compartment-id "$T" --availability-domain "${AD:-UTTG:EU-STOCKHOLM-1-AD-1}" --display-name minecraft --shape VM.Standard.A1.Flex --shape-config "{\"ocpus\":$1,\"memoryInGBs\":$2}" --image-id "${IMAGE:-ocid1.image.oc1.eu-stockholm-1.aaaaaaaazp54xqtal5jhxsjrzem2nxjcqf7rih3tmhubvc4w76eivc63zdla}" --boot-volume-size-in-gbs 50 --subnet-id "$SUB" --assign-public-ip false --ssh-authorized-keys-file "${SSH_KEY:-$HOME/.ssh/id_ed25519.pub}" --user-data-file "$D/cloud-init.yaml" --query 'data.id' --raw-output 2> "$D/.notes/launch.err")
       err=$(cat "$D/.notes/launch.err")
       id=$(grep -oE 'ocid1\.instance\.[a-z0-9.-]+' <<< "$out" | head -1)
       if [ -n "$id" ]; then

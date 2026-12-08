@@ -20,8 +20,8 @@ This repository holds the setup for a Minecraft 26.3 server with Fabric.
 
 - Keep the cost at zero. Do not create resources outside the Oracle Always Free limits. The quota policy `always-free-only` and the budget `zero-cost` are the guardrails. Do not loosen them beyond the Always Free limits. The quota `standard-e2-micro-core-count` is 2, the Always Free number of E2 micro VMs, for the VMs `banking` and `f1`.
 - Use the OCI CLI profile `API` (`OCI_CLI_PROFILE=API`).
-- Use `ssh ubuntu@82.70.43.201` for the A1 VM.
-- Send console commands with `ssh ubuntu@82.70.43.201 'sudo mc "<command>"'`. Read the output with `sudo journalctl -u minecraft -n 20`.
+- Use `ssh ubuntu@mc.ola-vassbotn.no` for the A1 VM.
+- Send console commands with `ssh ubuntu@mc.ola-vassbotn.no 'sudo mc "<command>"'`. Read the output with `sudo journalctl -u minecraft -n 20`.
 - Change the VM setup in `cloud-init.yaml` first. Then apply the same change on the running VM.
 - Write a file on the VM with `sudo tee <path> > /dev/null`. Then run `sudo chown minecraft:minecraft <path>` for a file of the server. The VM uses uutils coreutils. `install` from `/dev/stdin` and `sudo -u minecraft tee` fail there.
 - After a BlueMap update, delete `/opt/bluemap/web/index.html` before the restart. The mod writes its web app only when `index.html` is missing.
@@ -35,7 +35,7 @@ This repository holds the setup for a Minecraft 26.3 server with Fabric.
 - `totp.py`: prints the current Oracle MFA code from a seed on stdin.
 - `server-icon.svg`, `server-icon.png`: the server icon.
 - `resource-pack.zip`: the resource pack with the new Cat and 13 disc songs. `provision.sh` copies it to `/opt/bluemap/web/resource-pack.zip`. After a change, set its SHA-1 in `resource-pack-sha1` in `cloud-init.yaml` and on the VM.
-- `.notes/oci-ids.env`: OCIDs of the Oracle resources. `provision.sh` reads it.
+- `.notes/oci-ids.env`: OCIDs of the Oracle resources. `provision.sh` reads it. Git ignores `.notes`. The `Setup Worktree` action links it from the main checkout. `oci-ids.env.example` shows the keys.
 - `t3.json`, `scripts/worktree-cleanup.ts`, `.claude/settings.json`, `.codex/rules/default.rules`: setup for parallel agent work.
 
 ## Parallel work
@@ -54,7 +54,7 @@ Create a new branch from the current `origin/main` only in a detached checkout.
 Keep edits in the task worktree. Do not change another task's branch or worktree.
 Coordinate changes to shared state with concurrent agents. Worktrees do not isolate this state:
 
-- the main checkout at `/Users/olavassbotn/Developer/minecraft-server` and its `.git` directory, including the stash
+- the main checkout at `~/Developer/minecraft-server` and its `.git` directory, including the stash
 - the A1 VM: `/opt/minecraft`, `/opt/bluemap`, `/usr/local/bin`, the systemd units and the server process
 - the players on the server. A restart disconnects them.
 - the Oracle Cloud resources, the quota policy `always-free-only` and the budget `zero-cost`

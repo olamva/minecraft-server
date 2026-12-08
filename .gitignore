@@ -1,4 +1,4 @@
-.notes/*.log
-.notes/*.err
+.notes
 server-icon-preview.png
 node_modules/
+.papercuts
