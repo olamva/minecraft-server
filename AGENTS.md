@@ -1,6 +1,6 @@
 # Minecraft server at mc.ola-vassbotn.no
 
-This repository holds the setup for a Minecraft 26.3 server with Fabric.
+This repository holds the setup for a Minecraft 26.4 server with Fabric.
 
 ## Current state
 
