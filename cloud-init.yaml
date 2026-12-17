@@ -328,7 +328,7 @@ write_files:
           "sharethespare": {
             "depends": {
               "fabricloader": ">=0.19.5",
-              "minecraft": "~26.3",
+              "minecraft": "~26.4",
               "java": ">=25",
               "fabric-api": "*"
             }
@@ -841,26 +841,26 @@ write_files:
       }
 runcmd:
   - install -d -o minecraft -g minecraft /opt/minecraft
-  - curl -sSfo /opt/minecraft/server.jar https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar
-  - cd /opt/minecraft && echo "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c  server.jar" | sha1sum -c
+  - curl -sSfo /opt/minecraft/server.jar https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar
+  - cd /opt/minecraft && echo "61082a6d523bb729ae1e775a0c3c74bdee576c27  server.jar" | sha1sum -c
   - echo eula=true > /opt/minecraft/eula.txt
   - install -d -o minecraft -g minecraft /opt/minecraft/mods
-  - curl -sSfLo /opt/minecraft/fabric-server-launch.jar https://meta.fabricmc.net/v2/versions/loader/26.3/0.19.5/1.1.2/server/jar
-  - cd /opt/minecraft && echo "0b56ad54d762172e8b8748e467f584f071e4dedecd93dc336cf2c68837e790be  fabric-server-launch.jar" | sha256sum -c
-  - curl -sSfLo /opt/minecraft/mods/fabric-api.jar https://cdn.modrinth.com/data/P7dR8mSH/versions/v2j28coa/fabric-api-0.162.0%2B26.3.jar
-  - curl -sSfLo /opt/minecraft/mods/essential-commands.jar https://cdn.modrinth.com/data/6VdDUivB/versions/KANmt7ie/essential_commands-0.42.0-mc26.3.jar
-  - curl -sSfLo /opt/minecraft/mods/lithium.jar https://cdn.modrinth.com/data/gvQqBUqZ/versions/xS0Q8LSi/lithium-fabric-0.26.2%2Bmc26.3.jar
-  - curl -sSfLo /opt/minecraft/mods/bluemap.jar https://cdn.modrinth.com/data/swbUV1cr/versions/SX74rxzP/bluemap-5.29-fabric.jar
+  - curl -sSfLo /opt/minecraft/fabric-server-launch.jar https://meta.fabricmc.net/v2/versions/loader/26.4/0.20.1/1.1.2/server/jar
+  - cd /opt/minecraft && echo "c77571c34e23b273e7e974826b001ab6452feb9077f5b70db947ded06438e8f0  fabric-server-launch.jar" | sha256sum -c
+  - curl -sSfLo /opt/minecraft/mods/fabric-api.jar https://cdn.modrinth.com/data/P7dR8mSH/versions/tqkeSlzt/fabric-api-0.169.5%2B26.4.1.jar
+  - curl -sSfLo /opt/minecraft/mods/essential-commands.jar https://cdn.modrinth.com/data/6VdDUivB/versions/PGq3pHyP/essential_commands-0.43.0-mc26.4.jar
+  - curl -sSfLo /opt/minecraft/mods/lithium.jar https://cdn.modrinth.com/data/gvQqBUqZ/versions/TeGISspc/lithium-fabric-0.27.0%2Bmc26.4.jar
+  - curl -sSfLo /opt/minecraft/mods/bluemap.jar https://cdn.modrinth.com/data/swbUV1cr/versions/kqgYaLXz/bluemap-5.31-fabric.jar
   - curl -sSfLo /opt/minecraft/mods/share-the-spare.jar https://cdn.modrinth.com/data/eSkHOxDo/versions/KEuEGVhr/sharethespare-26.2-1.0.0.jar
-  - curl -sSfLo /opt/minecraft/mods/luckperms.jar https://cdn.modrinth.com/data/Vebnzrzj/versions/DzQPkkXY/LuckPerms-Fabric-5.5.85.jar
-  - curl -sSfLo /opt/minecraft/mods/trade-cycling.jar https://cdn.modrinth.com/data/qpPoAL6m/versions/URzCi2W4/trade-cycling-fabric-1.0.22%2B26.3.jar
-  - cd /opt/minecraft/mods && echo "5ab70908952f1d2346d16b122ca31327f4055db59c279a1bc3c3c581ce359bb541cba15730f55b0727be7c7c4debc4a4412a183c228e0d4dea81c734f7b412ce  fabric-api.jar" | sha512sum -c
-  - cd /opt/minecraft/mods && echo "6edda40084a85446817e1c393f8ea0a386300762c553990ee2bf613a93623f883be752824635f3d7f1d2a89c7b247cc246afd18a1e0d293ff022433b301e180e  essential-commands.jar" | sha512sum -c
-  - cd /opt/minecraft/mods && echo "4d7fee66132eedc71feab9390b92c95d7058edbdad0fecfac1d836a2950b97a7ca463afbede61c7ef361ce65e1f927ab9e89dde5bf2e0e0ce486afb5c5dbee40  lithium.jar" | sha512sum -c
-  - cd /opt/minecraft/mods && echo "032a96971437e43a3722d8d6c026aeb9837117e1a56521d017a68fce8bb5630ceffd98454672b9d6c589a1008fcd2ab4cd48f4af8fadf08755313b1e326bedb1  bluemap.jar" | sha512sum -c
+  - curl -sSfLo /opt/minecraft/mods/luckperms.jar https://cdn.modrinth.com/data/Vebnzrzj/versions/PAvmRw2e/LuckPerms-Fabric-5.5.95.jar
+  - curl -sSfLo /opt/minecraft/mods/trade-cycling.jar https://cdn.modrinth.com/data/qpPoAL6m/versions/H1ITEXvW/trade-cycling-fabric-1.0.23%2B26.4.jar
+  - cd /opt/minecraft/mods && echo "18d5126a2fa03c64a53cb04f37f30e860a5aab08f90ab6bcae4ed15f3cf93458053cf95f7ea2ee9ea1e43395eff07c14c5b26e45fd353ae151a8e8d608ad5527  fabric-api.jar" | sha512sum -c
+  - cd /opt/minecraft/mods && echo "c9c5d44ccd7d33ba1e61ab3790a07c594a00586599dbebc370f396c74a85c68ff2391e77245a6b7c3d8c17c9fd4224be06acdc672bd678d9c73315e77f420533  essential-commands.jar" | sha512sum -c
+  - cd /opt/minecraft/mods && echo "1d0913abd81d71841010208f813e9c641a3072ee85a28f2fedc10138ac83d4a395270b624f7157431d31f73bfe2207c367ac82aa436963a62c0e69ed40ede0d6  lithium.jar" | sha512sum -c
+  - cd /opt/minecraft/mods && echo "a2960a4a127362665693cc9ab553ce06ef198ed5c4384c0421f4642850a493ab06d378a86071211e709b5a99c7554ece0477a8ce0a65707ef65da084cc9bb410  bluemap.jar" | sha512sum -c
   - cd /opt/minecraft/mods && echo "4db886c75c61b28c732695812453e621fdf4f440b10c29778be65a406135e6633ca549f79808157b4a4ab442541e5eb50edcfd0c81d0b6b042e2b295c06b1ce4  share-the-spare.jar" | sha512sum -c
-  - cd /opt/minecraft/mods && echo "37de9e16272b6bbf82f422ddf012fa810d32c617c5621919157b662b4edfe956a870c5bc3ca4b05f32c90d7135f0ac2580ea16cd7c481c26a04778f639c3f89c  luckperms.jar" | sha512sum -c
-  - cd /opt/minecraft/mods && echo "454dfd7f0c89155dac0ddc2b1bd69486c439d27a21480d8ff6dac46c1e3b7809e0ae28101bd31fb869999ac2afa58c2b8f153046b85f9545cee432ae396b2cac  trade-cycling.jar" | sha512sum -c
+  - cd /opt/minecraft/mods && echo "9c954961507ad2829413caf5efe72ac165e5ef17a5614b80e2f8c143270e00790349eeca109cf15e39f2f0e983f150daafa4d322216efaa735bb3eba03d97f5e  luckperms.jar" | sha512sum -c
+  - cd /opt/minecraft/mods && echo "ea5ed505ae7cf878ace6a0b3a0cda6d9b6716ec4b090358d38a807432e09fdd3b1cf4685ba67ed09b4d442427f2dd15e78edf317804fdac54f08129be63107d9  trade-cycling.jar" | sha512sum -c
   - install -d -o minecraft -g minecraft /opt/bluemap/web/fonts /opt/bluemap/web/skins
   - curl -sSfLo /tmp/minecraft-fonts.zip https://github.com/macimas-fonts/macsMinecraft/releases/download/1.03/macsMinecraft%2Bwoff2.zip
   - echo "95a02a3cfddf2d2d21b7307899c4d8be94cc42d3d2e968e8feaf1c2ed2dd2ed6  /tmp/minecraft-fonts.zip" | sha256sum -c
