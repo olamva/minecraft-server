@@ -19,6 +19,7 @@ This repository holds the setup for a Minecraft 26.4 server with Fabric.
 ## Rules
 
 - Keep the cost at zero. Do not create resources outside the Oracle Always Free limits. The quota policy `always-free-only` and the budget `zero-cost` are the guardrails. Do not loosen them beyond the Always Free limits. The quota `standard-e2-micro-core-count` is 2, the Always Free number of E2 micro VMs, for the VMs `banking` and `f1`.
+- Do not commit account details, login names or credential locations. The repository is public.
 - Use the OCI CLI profile `API` (`OCI_CLI_PROFILE=API`).
 - Use `ssh ubuntu@mc.ola-vassbotn.no` for the A1 VM.
 - Send console commands with `ssh ubuntu@mc.ola-vassbotn.no 'sudo mc "<command>"'`. Read the output with `sudo journalctl -u minecraft -n 20`.

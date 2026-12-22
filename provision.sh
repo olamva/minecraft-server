@@ -17,7 +17,7 @@ if [ -z "${INSTANCE:-}" ]; then
   qx=0
   while [ -z "${INSTANCE:-}" ]; do
     i=$((i + 1))
-    for size in "4 24" "2 12" "1 6"; do
+    for size in "3 18" "2 12" "1 6"; do
       set -- $size
       out=$(oci compute instance launch --compartment-id "$T" --availability-domain "${AD:-UTTG:EU-STOCKHOLM-1-AD-1}" --display-name minecraft --shape VM.Standard.A1.Flex --shape-config "{\"ocpus\":$1,\"memoryInGBs\":$2}" --image-id "${IMAGE:-ocid1.image.oc1.eu-stockholm-1.aaaaaaaazp54xqtal5jhxsjrzem2nxjcqf7rih3tmhubvc4w76eivc63zdla}" --boot-volume-size-in-gbs 50 --subnet-id "$SUB" --assign-public-ip false --ssh-authorized-keys-file "${SSH_KEY:-$HOME/.ssh/id_ed25519.pub}" --user-data-file "$D/cloud-init.yaml" --query 'data.id' --raw-output 2> "$D/.notes/launch.err")
       err=$(cat "$D/.notes/launch.err")
@@ -61,10 +61,10 @@ log "PING $(python3 -I "$D/ping.py" "$PUBIP" 25565 2>&1)"
 log "DONE at $(ocpus) OCPU"
 
 r=0
-while [ "$(ocpus)" != 4 ]; do
+while [ "$(ocpus)" != 3 ]; do
   sleep 600
   r=$((r + 1))
-  oci compute instance update --instance-id "$INSTANCE" --shape-config '{"ocpus":4,"memoryInGBs":24}' --force > /dev/null 2> "$D/.notes/resize.err"
+  oci compute instance update --instance-id "$INSTANCE" --shape-config '{"ocpus":3,"memoryInGBs":18}' --force > /dev/null 2> "$D/.notes/resize.err"
   (( r % 6 == 1 )) && log "resize try $r: $(grep -m1 '"message"' "$D/.notes/resize.err" | tr -s ' ')"
   sleep 60
   wait_state "RUNNING|STOPPED"
@@ -73,5 +73,5 @@ while [ "$(ocpus)" != 4 ]; do
     oci compute instance action --instance-id "$INSTANCE" --action START --wait-for-state RUNNING --max-wait-seconds 1200 > /dev/null || fail "restart after resize"
   fi
 done
-log "RESIZED to 4 OCPU / 24 GB"
+log "RESIZED to 3 OCPU / 18 GB"
 log "PING $(python3 -I "$D/ping.py" "$PUBIP" 25565 2>&1)"
